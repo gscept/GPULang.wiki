@@ -11,3 +11,59 @@ To get started, review the menu on the right, or jump to the different topics he
 [[Variables]]
 
 [[Binding Interface|Binding-interface]]
+
+
+Here are some examples:
+
+```zig
+uniform Albedo : *texture2D;
+uniform Sampler : *sampler;
+struct Camera
+{
+    viewProjection : f32x4x4;
+    position : f32x4;
+};
+
+uniform camera : *Camera;
+
+struct Object
+{
+    model : f32x4x4;
+};
+
+uniform object : *Object;
+
+entry_point
+BasicVertex(
+    in Position : f32x4
+    , in UV : f32x2
+    , out OutUV : f32x2
+) void
+{
+    worldPos = object.model * Position;
+    clipPos = camera.viewProjection * worldPos;
+
+    gplExportVertexCoordinates(clipPos);
+    OutUV = UV;
+}
+
+enum Framebuffer : i32
+{
+    Color
+};
+
+entry_point
+BasicPixel(
+    in UV : f32x2
+) void
+{
+    color = textureSample(Albedo, Sampler, UV);
+    gplExportColor(color, Framebuffer.Color);
+}
+
+program TestProgram
+{
+    VertexShader = BasicVertex;
+    PixelShader = BasicPixel;
+};
+```
