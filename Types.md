@@ -1,6 +1,4 @@
-# Types
-
-
+# Base types
 The built in types in GPULang are the following:
 
 - `i32` - 32 bit integer
@@ -8,10 +6,14 @@ The built in types in GPULang are the following:
 - `f32` - 32 bit floating point
 - `b8` - boolean
 
+# Vectors
 The above types can be in vector form, in which case they are expressed by adding `xN` to the type, where N is the size of the vector. A vector can maximally have 4 components. Example: `f32x4`
 
 Matrices are expressed by adding another `xM` to the type to declare the amount of columns. Once again, `M` can maximally be 4. Matrices can only be of floating point type. Example: `f32x4x3`
 
+All vector types can be swizzled as expected. Matrices have a builtin [] operator to get its columns.
+
+# Pointers
 A handle to an externally provided resource, such as a texture of buffer, is expressed as a pointer. Example:
 
 `*texture2D`
