@@ -1,13 +1,9 @@
 # Annotations
-Annotations are data ignored by the shader compiler but serialized to the client API for parsing in your application. It allows for a user to annotate objects in the shader code, which can then be read back.
-
-Annotations are in the form:
-
-`@ IDENTIFIER ( EXPRESSION )`
-
-Example:
+Annotations are data ignored by the shader compiler but serialized to the client API for parsing in your application. It allows for a user to annotate objects in the shader code, which can then be read back. Example:
 
 `@ShaderVisibility("CS")`
+
+Annotations can be either string, float, int, unsigned int or bool. 
 
 # Attributes
 Nearly all symbols in GPULang have a set of allowed attributes based on the type of symbol attached to them.
