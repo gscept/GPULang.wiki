@@ -8,4 +8,6 @@ To get started, review the menu on the right, or jump to the different topics he
 
 [[Types]]
 
+[[Variables]]
+
 [[Binding Interface|Binding-interface]]
