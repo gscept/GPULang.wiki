@@ -55,6 +55,3 @@ Nearly all symbols in GPULang have a set of allowed attributes based on the type
 - `uniform` Indicates the value is uniform across a work group.
 - `inline` Resource reads it's data inline from the command buffer (push constants/root constants).
 - `workgroup` Value is shared across the workgroup (LDS).
-
-## Texture
-- `sampled` Indicates the texture is merged with a sampler from the client API. 
