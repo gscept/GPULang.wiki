@@ -1,7 +1,9 @@
 # Annotations
 Annotations are data ignored by the shader compiler but serialized to the client API for parsing in your application. It allows for a user to annotate objects in the shader code, which can then be read back. Example:
 
-`@ShaderVisibility("CS")`
+```swift
+@ShaderVisibility("CS")
+```
 
 Annotations can be either string, float, int, unsigned int or bool. 
 
