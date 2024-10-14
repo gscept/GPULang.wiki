@@ -18,7 +18,13 @@ To get started, review the menu on the right, or jump to the different topics he
 Here are some examples:
 
 ```zig
+//------------------------------------------------------------------------------
+//  @file basicgraphics.gpul
+//  @copyright (C) 2024 Individual contributors, see AUTHORS file
+//------------------------------------------------------------------------------
+
 uniform Albedo : *texture2D;
+uniform Material: *sampled texture2D;
 uniform Sampler : *sampler;
 struct Camera
 {
@@ -37,13 +43,13 @@ uniform object : *Object;
 
 entry_point
 BasicVertex(
-    in Position : f32x4
+    in Position : f32x3
     , in UV : f32x2
     , out OutUV : f32x2
 ) void
 {
-    worldPos = object.model * Position;
-    clipPos = camera.viewProjection * worldPos;
+    const worldPos = object.model * f32x4(Position, 1.0f);
+    const clipPos = camera.viewProjection * worldPos;
 
     gplExportVertexCoordinates(clipPos);
     OutUV = UV;
@@ -59,7 +65,7 @@ BasicPixel(
     in UV : f32x2
 ) void
 {
-    color = textureSample(Albedo, Sampler, UV);
+    var color = textureSample(Albedo, Sampler, UV);
     gplExportColor(color, Framebuffer.Color);
 }
 
