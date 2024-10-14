@@ -21,3 +21,12 @@ A texture type can be of the `sampled` type which means it's a combined texture-
 | `textureSample(*sampled texture3D, f32x3)` | Samples a sampled texture a 3D texture |
 | `textureSample(*sampled textureCube, f32x3)` | Samples a sampled texture a Cube texture |
 | `textureSample(*sampled textureCubeArray, f32x4)` | Samples a sampled texture a Cube array texture |
+
+# Atomics
+
+Atomic values are always managed using a built-in enum called `MemorySemantics` to declare the ordering of atomic operations.
+
+| Name | Effect |
+| - | - | 
+| `atomicLoad(scalar, literal MemorySemantics) scalar` | Loads an atomic value |
+| `atomicStore(scalar, scalar, literal MemorySemantics) scalar` | Stores an atomic value |
