@@ -71,4 +71,4 @@ BasicPixel(
 }
 ```
 
-Normally, `gplExportColor` would only be allowed in a Pixel shader, so the above code would not generate. However, GPULang applies dead code elimination, which means the generated code won't contain unevaluated branches. 
+Normally, `gplExportColor` would only be allowed in a Pixel shader, so the above code would provoke a compilation issue. However, GPULang checks for shader specific functions with dead code eliminated, and employs the same dead code elimination for code gen. 
