@@ -25,7 +25,9 @@ program MyProgram
 };
 ```
 
-The above example will setup a program using MyVertexShader and MyPixelShader, using the render state called MyRenderState to compose a partially complete pipeline object. GPULang will then validate the bindings between these two shaders to ensure compatibility, and generate the necessary target language code for these shaders, given the program. 
+The above example will setup a program using MyVertexShader and MyPixelShader, using the render state called MyRenderState to compose a partially complete pipeline object. GPULang will then validate the bindings between these two shaders to ensure compatibility, and generate the necessary target language code for these shaders.
+
+GPULang also defines the `gplIsXShader` constant depending on the slot the function is assigned to. 
 
 GPULang will not try to change the interface between the shaders in a program for the sake of keeping a consistent interface.
 
@@ -41,3 +43,27 @@ MyPixelShader(
     gplExportColor(color, Framebuffer.Color);
 }
 ```
+
+GPULang also allows a program to override `const` qualified global values, example: 
+```zig
+enum ShaderMode
+{
+    OutputLocalInvocationIndex,
+    OutputSpecializedVector
+};
+const Mode : ShaderMode = ShaderMode.OutputLocalInvocationIndex;
+...
+program TestProgram
+{
+    ComputeShader = ComputeWithStore;
+    Mode = ShaderMode.OutputLocalInvocationIndex;
+};
+
+program TestProgram2
+{
+    ComputeShader = ComputeWithStore;
+    Mode = ShaderMode.OutputSpecializedVector;
+};
+```
+
+Both program `TestProgram` and `TestProgram2` will execute the same shader, but will have different values generated for `Mode`. This allows for very simple shader generation at compile time. 
