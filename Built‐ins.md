@@ -57,7 +57,7 @@ In addition to the functions above, there is also a globally defined constant va
 - `RayCallable`
 
 Example:
-```rust
+```zig
 entry_point
 BasicPixel(
     in UV : f32x2
