@@ -39,3 +39,36 @@ Scalar types include:
 | `gplGetSubgroupLowerMask() u32x4` | Get an execution mask (128 bit) with all lower invocations set to 1 | Compute |
 | `gplGetSubgroupLocalInvocationAndGreaterMask() u32x4` | Get an execution mask (128 bit) with this invocation and any greater invocation set to 1 | Compute 
 | `gplGetSubgroupGreaterMask() u32x4` | Get an execution mask (128 bit) with all greater invocations set to 1 | Compute |
+
+In addition to the functions above, there is also a globally defined constant value which is set to true based on the type of shader that is being compiled. This value is fetched using `gplIsXShader` where X is any value from the below list:
+- `Vertex`
+- `Hull`
+- `Domain`
+- `Geometry`
+- `Pixel`
+- `Compute`
+- `Task`
+- `Mesh`
+- `RayGeneration`
+- `RayClosestHit`
+- `RayAnyHit`
+- `RayMiss`
+- `RayIntersection`
+- `RayCallable`
+
+Example:
+```rust
+entry_point
+BasicPixel(
+    in UV : f32x2
+) void
+{
+    var color = textureSample(Albedo, Sampler, UV);
+    if (gplIsPixelShader)
+        gplExportColor(color, i32(Framebuffer.Color));
+    else if (gplIsComputeShader)
+        textureStore(OutputImage, gplGetPixelCoordinates().xy, color);
+}
+```
+
+Normally, `gplExportColor` would only be allowed in a Pixel shader, so the above code would not generate. However, GPULang applies dead code elimination, which means the generated code won't contain unevaluated branches. 
